@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diario di Attivazione Comportamentale</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            opacity: 0.9;
+            font-size: 16px;
+        }
+        
+        .tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 2px solid #dee2e6;
+        }
+        
+        .tab {
+            flex: 1;
+            padding: 15px 20px;
+            text-align: center;
+            cursor: pointer;
+            font-weight: 600;
+            color: #6c757d;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+        
+        .tab:hover {
+            background: #e9ecef;
+        }
+        
+        .tab.active {
+            color: #667eea;
+            background: white;
+            border-bottom-color: #667eea;
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 30px;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .date-section {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .date-section label {
+            font-weight: 600;
+            color: #495057;
+        }
+        
+        .date-section input[type="date"] {
+            flex: 1;
+            padding: 10px 15px;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        .date-section input[type="date"]:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+        }
+        
+        .section h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section h3 {
+            color: #495057;
+            margin-bottom: 15px;
+            font-size: 16px;
+            font-weight: 600;
+        }
+        
+        .question {
+            margin-bottom: 20px;
+        }
+        
+        .question label {
+            display: block;
+            font-weight: 600;
+            color: #495057;
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+        
+        .question input[type="text"],
+        .question input[type="number"],
+        .question input[type="time"],
+        .question textarea,
+        .question select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            font-size: 15px;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+        
+        .question textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+        
+        .question input:focus,
+        .question textarea:focus,
+        .question select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .radio-group, .checkbox-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .radio-option, .checkbox-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 15px;
+            background: white;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .radio-option:hover, .checkbox-option:hover {
+            border-color: #667eea;
+            background: #f0f3ff;
+        }
+        
+        .radio-option input, .checkbox-option input {
+            cursor: pointer;
+        }
+        
+        .scale-container {
+            margin-top: 15px;
+        }
+        
+        .scale-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 13px;
+            color: #6c757d;
+        }
+        
+        .scale-input {
+            width: 100%;
+            height: 8px;
+            border-radius: 5px;
+            background: #dee2e6;
+            outline: none;
+            -webkit-appearance: none;
+        }
+        
+        .scale-input::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #667eea;
+            cursor: pointer;
+        }
+        
+        .scale-input::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #667eea;
+            cursor: pointer;
+            border: none;
+        }
+        
+        .scale-value {
+            text-align: center;
+            margin-top: 10px;
+            font-size: 24px;
+            font-weight: 700;
+            color: #667eea;
+        }
+        
+        .mood-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .mood-option {
+            text-align: center;
+            padding: 15px 10px;
+            background: white;
+            border: 2px solid #dee2e6;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .mood-option:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .mood-option input[type="radio"] {
+            display: none;
+        }
+        
+        .mood-option.selected {
+            background: #667eea;
+            border-color: #667eea;
+            color: white;
+        }
+        
+        .mood-option label {
+            cursor: pointer;
+            display: block;
+            font-size: 32px;
+            margin-bottom: 5px;
+        }
+        
+        .mood-option span {
+            display: block;
+            font-size: 12px;
+            color: #6c757d;
+        }
+        
+        .mood-option.selected span {
+            color: white;
+        }
+        
+        .activity-log {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border: 2px solid #dee2e6;
+        }
+        
+        .activity-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .activity-time {
+            font-weight: 600;
+            color: #667eea;
+        }
+        
+        .activity-ratings {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .rating-item {
+            text-align: center;
+        }
+        
+        .rating-label {
+            font-size: 12px;
+            color: #6c757d;
+            margin-bottom: 5px;
+        }
+        
+        .rating-value {
+            font-size: 20px;
+            font-weight: 700;
+            color: #667eea;
+        }
+        
+        .tips {
+            background: #e7f3ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            border-left: 4px solid #0066cc;
+        }
+        
+        .tips h4 {
+            color: #0066cc;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        
+        .tips ul {
+            margin-left: 20px;
+            color: #495057;
+        }
+        
+        .tips li {
+            margin-bottom: 5px;
+            font-size: 13px;
+        }
+        
+        .btn-container {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .btn {
+            flex: 1;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+        
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background: #218838;
+        }
+        
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .alert-info {
+            background: #cfe2ff;
+            border-left: 4px solid #0d6efd;
+            color: #084298;
+        }
+        
+        .progress-section {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .progress-item {
+            margin-bottom: 15px;
+        }
+        
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .progress-bar-container {
+            height: 10px;
+            background: #e9ecef;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s;
+        }
+        
+        @media (max-width: 768px) {
+            .tabs {
+                flex-wrap: wrap;
+            }
+            
+            .tab {
+                flex: 1 1 50%;
+            }
+            
+            .activity-ratings {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 Diario di Attivazione Comportamentale</h1>
+            <p>Monitora le tue attività e il tuo benessere - Basato sulla Terapia Cognitivo-Comportamentale</p>
+        </div>
+        
+        <div class="tabs">
+            <div class="tab active" onclick="showTab('daily')">📅 Diario Giornaliero</div>
+            <div class="tab" onclick="showTab('activities')">🎯 Attività</div>
+            <div class="tab" onclick="showTab('thoughts')">💭 Pensieri</div>
+            <div class="tab" onclick="showTab('progress')">📈 Progressi</div>
+        </div>
+        
+        <!-- TAB 1: DIARIO GIORNALIERO -->
+        <div id="daily" class="tab-content active">
+            <div class="date-section">
+                <label for="date">📅 Data:</label>
+                <input type="date" id="date" required>
+            </div>
+            
+            <div class="alert alert-info">
+                <strong>💡 Ricorda:</strong> Compilare questo diario regolarmente ti aiuta a notare i pattern tra attività, pensieri e umore. Anche nei giorni difficili, ogni piccolo passo conta!
+            </div>
+            
+            <!-- Umore del giorno -->
+            <div class="section">
+                <h2>😊 Come mi sento oggi</h2>
+                
+                <div class="question">
+                    <label>Umore generale della giornata:</label>
+                    <div class="mood-grid">
+                        <div class="mood-option" onclick="selectMood(this, 1)">
+                            <input type="radio" name="daily-mood" value="1">
+                            <label>😢</label>
+                            <span>Molto basso</span>
+                        </div>
+                        <div class="mood-option" onclick="selectMood(this, 2)">
+                            <input type="radio" name="daily-mood" value="2">
+                            <label>😞</label>
+                            <span>Basso</span>
+                        </div>
+                        <div class="mood-option" onclick="selectMood(this, 3)">
+                            <input type="radio" name="daily-mood" value="3">
+                            <label>😐</label>
+                            <span>Neutro</span>
+                        </div>
+                        <div class="mood-option" onclick="selectMood(this, 4)">
+                            <input type="radio" name="daily-mood" value="4">
+                            <label>🙂</label>
+                            <span>Buono</span>
+                        </div>
+                        <div class="mood-option" onclick="selectMood(this, 5)">
+                            <input type="radio" name="daily-mood" value="5">
+                            <label>😊</label>
+                            <span>Molto buono</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <label>Livello di energia (0-10):</label>
+                    <div class="scale-container">
+                        <div class="scale-labels">
+                            <span>Nessuna energia</span>
+                            <span>Molta energia</span>
+                        </div>
+                        <input type="range" class="scale-input" id="energy-level" min="0" max="10" value="5" oninput="updateScaleValue('energy-value', this.value)">
+                        <div class="scale-value" id="energy-value">5</div>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <label>Motivazione a fare cose (0-10):</label>
+                    <div class="scale-container">
+                        <div class="scale-labels">
+                            <span>Nessuna motivazione</span>
+                            <span>Molta motivazione</span>
+                        </div>
+                        <input type="range" class="scale-input" id="motivation-level" min="0" max="10" value="5" oninput="updateScaleValue('motivation-value', this.value)">
+                        <div class="scale-value" id="motivation-value">5</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sonno -->
+            <div class="section">
+                <h2>😴 Sonno e Riposo</h2>
+                
+                <div class="question">
+                    <label>A che ora sono andato/a a letto ieri sera?</label>
+                    <input type="time" id="bedtime">
+                </div>
+                
+                <div class="question">
+                    <label>A che ora mi sono svegliato/a stamattina?</label>
+                    <input type="time" id="waketime">
+                </div>
+                
+                <div class="question">
+                    <label>Qualità del sonno:</label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" name="sleep-quality" value="pessima">
+                            <label>Pessima</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" name="sleep-quality" value="scarsa">
+                            <label>Scarsa</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" name="sleep-quality" value="media">
+                            <label>Media</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" name="sleep-quality" value="buona">
+                            <label>Buona</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" name="sleep-quality" value="ottima">
+                            <label>Ottima</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <label>Ho dormito durante il giorno?</label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" name="nap" value="no" onclick="toggleNapDetails(false)">
+                            <label>No</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" name="nap" value="si" onclick="toggleNapDetails(true)">
+                            <label>Sì</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="nap-details" style="display: none;">
+                    <div class="question">
+                        <label>Per quanto tempo? (minuti)</label>
+                        <input type="number" id="nap-duration" min="0" placeholder="Es: 30">
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- TAB 2: ATTIVITÀ -->
+        <div id="activities" class="tab-content">
+            <div class="alert alert-info">
+                <strong>🎯 Attivazione Comportamentale:</strong> Aumentare le attività piacevoli e significative è uno dei modi più efficaci per migliorare l'umore. Registra qui le tue attività e nota come influenzano il tuo stato d'animo.
+            </div>
+            
+            <div class="section">
+                <h2>📝 Le mie attività di oggi</h2>
+                <div id="activities-list"></div>
+                <button class="btn btn-success" onclick="addActivity()">➕ Aggiungi Attività</button>
+            </div>
+            
+            <div class="section">
+                <h2>🌟 Pianificazione per domani</h2>
+                
+                <div class="question">
+                    <label>Attività che voglio fare domani:</label>
+                    <textarea id="tomorrow-activities" placeholder="Es: Fare una passeggiata di 10 minuti, chiamare un amico, ascoltare musica, sistemare la scrivania..."></textarea>
+                </div>
+                
+                <div class="tips">
+                    <h4>💡 Suggerimenti per scegliere attività efficaci:</h4>
+                    <ul>
+                        <li><strong>Attività piacevoli:</strong> cose che ti davano gioia o che potrebbero piacerti (hobby, musica, film)</li>
+                        <li><strong>Attività di padronanza:</strong> cose che ti fanno sentire capace (pulire, cucinare, studiare)</li>
+                        <li><strong>Attività sociali:</strong> stare con persone (anche solo messaggiare)</li>
+                        <li><strong>Attività fisiche:</strong> muovere il corpo (passeggiata, stretching, sport)</li>
+                        <li><strong>Inizia in piccolo:</strong> 5-10 minuti sono sufficienti per cominciare</li>
+                        <li><strong>Sii specifico:</strong> "Passeggiata di 10 minuti" è meglio di "fare movimento"</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>🚧 Ostacoli e Soluzioni</h2>
+                
+                <div class="question">
+                    <label>Cosa potrebbe impedirmi di fare queste attività?</label>
+                    <textarea id="obstacles" placeholder="Es: Mi sento troppo stanco, non ho voglia, ho troppi compiti..."></textarea>
+                </div>
+                
+                <div class="question">
+                    <label>Come posso superare questi ostacoli?</label>
+                    <textarea id="solutions" placeholder="Es: Farlo anche se non ho voglia, iniziare con solo 5 minuti, chiedere aiuto a qualcuno..."></textarea>
+                </div>
+            </div>
+        </div>
+        
+        <!-- TAB 3: PENSIERI -->
+        <div id="thoughts" class="tab-content">
+            <div class="alert alert-info">
+                <strong>💭 Ristrutturazione Cognitiva:</strong> I nostri pensieri influenzano come ci sentiamo. Identificare e mettere in discussione i pensieri negativi è una parte importante della CBT.
+            </div>
+            
+            <div class="section">
+                <h2>🧠 Registro dei Pensieri</h2>
+                
+                <div class="question">
+                    <label>Situazione difficile di oggi:</label>
+                    <textarea id="situation" placeholder="Descrivi brevemente cosa è successo..."></textarea>
+                </div>
+                
+                <div class="question">
+                    <label>Cosa ho pensato in quella situazione?</label>
+                    <textarea id="automatic-thought" placeholder="Es: Non ce la farò mai, sono inutile, tutti pensano male di me..."></textarea>
+                </div>
+                
+                <div class="question">
+                    <label>Emozioni provate:</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="emotion-sad" value="tristezza">
+                            <label for="emotion-sad">Tristezza</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="emotion-angry" value="rabbia">
+                            <label for="emotion-angry">Rabbia</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="emotion-anxious" value="ansia">
+                            <label for="emotion-anxious">Ansia</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="emotion-guilt" value="senso di colpa">
+                            <label for="emotion-guilt">Senso di colpa</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="emotion-shame" value="vergogna">
+                            <label for="emotion-shame">Vergogna</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="emotion-fear" value="paura">
+                            <label for="emotion-fear">Paura</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <label>Intensità dell'emozione (0-10):</label>
+                    <div class="scale-container">
+                        <div class="scale-labels">
+                            <span>Molto lieve</span>
+                            <span>Molto intensa</span>
+                        </div>
+                        <input type="range" class="scale-input" id="emotion-intensity" min="0" max="10" value="5" oninput="updateScaleValue('emotion-value', this.value)">
+                        <div class="scale-value" id="emotion-value">5</div>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <label>Prove a favore di questo pensiero:</label>
+                    <textarea id="evidence-for" placeholder="Fatti concreti che supportano questo pensiero..."></textarea>
+                </div>
+                
+                <div class="question">
+                    <label>Prove contro questo pensiero:</label>
+                    <textarea id="evidence-against" placeholder="Fatti che contraddicono questo pensiero, esperienze passate positive..."></textarea>
+                </div>
+                
+                <div class="question">
+                    <label>Pensiero alternativo più realistico:</label>
+                    <textarea id="alternative-thought" placeholder="Un modo più equilibrato di vedere la situazione..."></textarea>
+                </div>
+                
+                <div class="question">
+                    <label>Come mi sento ora dopo aver analizzato il pensiero? (0-10):</label>
+                    <div class="scale-container">
+                        <div class="scale-labels">
+                            <span>Molto male</span>
+                            <span>Molto meglio</span>
+                        </div>
+                        <input type="range" class="scale-input" id="emotion-after" min="0" max="10" value="5" oninput="updateScaleValue('emotion-after-value', this.value)">
+                        <div class="scale-value" id="emotion-after-value">5</div>
+                    </div>
+                </div>
+                
+                <div class="tips">
+                    <h4>💡 Domande utili per mettere in discussione i pensieri:</h4>
+                    <ul>
+                        <li>Quali prove ho che questo pensiero sia vero? E che sia falso?</li>
+                        <li>Sto vedendo le cose in modo tutto o niente?</li>
+                        <li>Sto facendo previsioni negative sul futuro senza prove?</li>
+                        <li>Cosa direi a un amico in questa situazione?</li>
+                        <li>Ci sono altri modi di vedere questa situazione?</li>
+                        <li>Tra un anno, quanto sarà importante questa cosa?</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>✨ Aspetti Positivi</h2>
+                
+                <div class="question">
+                    <label>Tre cose positive di oggi (anche piccole):</label>
+                    <textarea id="three-good-things" placeholder="1. &#10;2. &#10;3. "></textarea>
+                    <div class="tips">
+                        <h4>💡 Esempi:</h4>
+                        <ul>
+                            <li>Ho fatto colazione</li>
+                            <li>Il sole era bello</li>
+                            <li>Ho parlato con un amico</li>
+                            <li>Ho completato un piccolo compito</li>
+                            <li>Sono riuscito/a ad alzarmi dal letto</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <label>Una cosa di cui sono grato/a oggi:</label>
+                    <textarea id="gratitude" placeholder="Anche le cose più semplici contano..."></textarea>
+                </div>
+            </div>
+        </div>
+        
+        <!-- TAB 4: PROGRESSI -->
+        <div id="progress" class="tab-content">
+            <div class="alert alert-info">
+                <strong>📈 Monitoraggio Progressi:</strong> Guarda quanto hai fatto! Anche nei giorni difficili, stai lavorando per il tuo benessere.
+            </div>
+            
+            <div class="section">
+                <h2>📊 I tuoi progressi</h2>
+                
+                <div class="progress-section">
+                    <div class="progress-item">
+                        <div class="progress-label">
+                            <span>Giorni registrati</span>
+                            <span id="days-count">0</span>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" id="days-bar" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-item">
+                        <div class="progress-label">
+                            <span>Attività completate</span>
+                            <span id="activities-count">0</span>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" id="activities-bar" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-item">
+                        <div class="progress-label">
+                            <span>Umore medio (ultima settimana)</span>
+                            <span id="mood-average">-</span>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" id="mood-bar" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="history-list" style="margin-top: 20px;"></div>
+            </div>
+            
+            <div class="section">
+                <h2>💪 Cosa sto imparando</h2>
+                
+                <div class="question">
+                    <label>Pattern che sto notando (es: attività che mi fanno stare meglio, pensieri ricorrenti):</label>
+                    <textarea id="patterns" placeholder="Cosa ho notato ripetersi? Quali attività mi aiutano di più?"></textarea>
+                </div>
+                
+                <div class="question">
+                    <label>Obiettivi per la prossima settimana:</label>
+                    <textarea id="weekly-goals" placeholder="Es: Fare una passeggiata 3 volte, provare una nuova attività, ridurre i pisolini a massimo 1 ora..."></textarea>
+                </div>
+            </div>
+            
+            <div class="btn-container">
+                <button class="btn btn-secondary" onclick="exportData()">📥 Esporta Dati</button>
+                <button class="btn btn-secondary" onclick="if(confirm('Sei sicuro? Tutti i dati verranno eliminati.')) clearAllData()">🗑️ Cancella Tutto</button>
+            </div>
+        </div>
+        
+        <div class="btn-container" style="padding: 0 30px 30px;">
+            <button class="btn btn-secondary" onclick="resetCurrentForm()">🔄 Reset</button>
+            <button class="btn btn-primary" onclick="saveEntry()">💾 Salva Giornata</button>
+        </div>
+    </div>
+    
+    <script>
+        let activityCounter = 0;
+        
+        // Imposta data odierna
+        document.getElementById('date').valueAsDate = new Date();
+        
+        // Funzioni per tab
+        function showTab(tabName) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            event.target.classList.add('active');
+            document.getElementById(tabName).classList.add('active');
+            
+            if (tabName === 'progress') {
+                updateProgress();
+            }
+        }
+        
+        // Funzioni per mood selection
+        function selectMood(element, value) {
+            element.parentElement.querySelectorAll('.mood-option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            element.classList.add('selected');
+            element.querySelector('input').checked = true;
+        }
+        
+        // Funzioni per scale
+        function updateScaleValue(id, value) {
+            document.getElementById(id).textContent = value;
+        }
+        
+        // Toggle nap details
+        function toggleNapDetails(show) {
+            document.getElementById('nap-details').style.display = show ? 'block' : 'none';
+        }
+        
+        // Aggiungi attività
+        function addActivity() {
+            activityCounter++;
+            const activitiesList = document.getElementById('activities-list');
+            const activityDiv = document.createElement('div');
+            activityDiv.className = 'activity-log';
+            activityDiv.id = `activity-${activityCounter}`;
+            activityDiv.innerHTML = `
+                <div class="activity-header">
+                    <span class="activity-time">Attività ${activityCounter}</span>
+                    <button onclick="removeActivity(${activityCounter})" style="background: #dc3545; color: white; border: none; padding: 5px 10px; border-radius: 5px; cursor: pointer;">✕</button>
+                </div>
+                
+                <div class="question">
+                    <label>Che cosa ho fatto?</label>
+                    <input type="text" class="activity-name" placeholder="Es: Passeggiata al parco, pulito la camera, guardato un film...">
+                </div>
+                
+                <div class="question">
+                    <label>Per quanto tempo?</label>
+                    <input type="number" class="activity-duration" min="0" placeholder="Minuti">
+                </div>
+                
+                <div class="question">
+                    <label>Tipo di attività:</label>
+                    <select class="activity-type">
+                        <option value="">Seleziona...</option>
+                        <option value="piacevole">Piacevole (mi diverte)</option>
+                        <option value="padronanza">Di padronanza (mi fa sentire capace)</option>
+                        <option value="sociale">Sociale (con altre persone)</option>
+                        <option value="fisica">Fisica (movimento)</option>
+                        <option value="necessaria">Necessaria (doveri)</option>
+                    </select>
+                </div>
+                
+                <div class="activity-ratings">
+                    <div class="rating-item">
+                        <div class="rating-label">Piacere</div>
+                        <input type="range" class="scale-input activity-pleasure" min="0" max="10" value="5" 
+                               oninput="this.nextElementSibling.textContent = this.value">
+                        <div class="rating-value">5</div>
+                    </div>
+                    
+                    <div class="rating-item">
+                        <div class="rating-label">Padronanza</div>
+                        <input type="range" class="scale-input activity-mastery" min="0" max="10" value="5"
+                               oninput="this.nextElementSibling.textContent = this.value">
+                        <div class="rating-value">5</div>
+                    </div>
+                    
+                    <div class="rating-item">
+                        <div class="rating-label">Umore dopo</div>
+                        <input type="range" class="scale-input activity-mood" min="0" max="10" value="5"
+                               oninput="this.nextElementSibling.textContent = this.value">
+                        <div class="rating-value">5</div>
+                    </div>
+                </div>
+            `;
+            activitiesList.appendChild(activityDiv);
+        }
+        
+        function removeActivity(id) {
+            document.getElementById(`activity-${id}`).remove();
+        }
+        
+        // Salva entry
+        function saveEntry() {
+            const date = document.getElementById('date').value;
+            if (!date) {
+                alert('Per favore inserisci la data!');
+                return;
+            }
+            
+            // Raccogli dati attività
+            const activities = [];
+            document.querySelectorAll('.activity-log').forEach(log => {
+                const name = log.querySelector('.activity-name')?.value;
+                if (name) {
+                    activities.push({
+                        name: name,
+                        duration: log.querySelector('.activity-duration')?.value || '',
+                        type: log.querySelector('.activity-type')?.value || '',
+                        pleasure: log.querySelector('.activity-pleasure')?.value || '5',
+                        mastery: log.querySelector('.activity-mastery')?.value || '5',
+                        mood: log.querySelector('.activity-mood')?.value || '5'
+                    });
+                }
+            });
+            
+            // Raccogli emozioni
+            const emotions = [];
+            document.querySelectorAll('input[type="checkbox"][id^="emotion-"]:checked').forEach(cb => {
+                emotions.push(cb.value);
+            });
+            
+            const entry = {
+                date: date,
+                timestamp: new Date().toISOString(),
+                
+                // Umore
+                dailyMood: document.querySelector('input[name="daily-mood"]:checked')?.value || '',
+                energyLevel: document.getElementById('energy-level')?.value || '',
+                motivationLevel: document.getElementById('motivation-level')?.value || '',
+                
+                // Sonno
+                bedtime: document.getElementById('bedtime')?.value || '',
+                waketime: document.getElementById('waketime')?.value || '',
+                sleepQuality: document.querySelector('input[name="sleep-quality"]:checked')?.value || '',
+                nap: document.querySelector('input[name="nap"]:checked')?.value || '',
+                napDuration: document.getElementById('nap-duration')?.value || '',
+                
+                // Attività
+                activities: activities,
+                tomorrowActivities: document.getElementById('tomorrow-activities')?.value || '',
+                obstacles: document.getElementById('obstacles')?.value || '',
+                solutions: document.getElementById('solutions')?.value || '',
+                
+                // Pensieri
+                situation: document.getElementById('situation')?.value || '',
+                automaticThought: document.getElementById('automatic-thought')?.value || '',
+                emotions: emotions,
+                emotionIntensity: document.getElementById('emotion-intensity')?.value || '',
+                evidenceFor: document.getElementById('evidence-for')?.value || '',
+                evidenceAgainst: document.getElementById('evidence-against')?.value || '',
+                alternativeThought: document.getElementById('alternative-thought')?.value || '',
+                emotionAfter: document.getElementById('emotion-after')?.value || '',
+                
+                // Positività
+                threeGoodThings: document.getElementById('three-good-things')?.value || '',
+                gratitude: document.getElementById('gratitude')?.value || '',
+                
+                // Progressi
+                patterns: document.getElementById('patterns')?.value || '',
+                weeklyGoals: document.getElementById('weekly-goals')?.value || ''
+            };
+            
+            // Salva nel localStorage
+            const entries = JSON.parse(localStorage.getItem('cbtEntries') || '[]');
+            
+            // Rimuovi entry precedente della stessa data se esiste
+            const filteredEntries = entries.filter(e => e.date !== date);
+            filteredEntries.push(entry);
+            
+            localStorage.setItem('cbtEntries', JSON.stringify(filteredEntries));
+            
+            alert('✅ Dati salvati con successo!\n\nOttimo lavoro per aver compilato il diario. Continua così! 💪');
+        }
+        
+        // Reset form corrente
+        function resetCurrentForm() {
+            if (confirm('Vuoi ricominciare? I dati non salvati andranno persi.')) {
+                document.querySelectorAll('input[type="text"], input[type="number"], input[type="time"], textarea').forEach(el => el.value = '');
+                document.querySelectorAll('input[type="radio"], input[type="checkbox"]').forEach(el => el.checked = false);
+                document.querySelectorAll('.mood-option').forEach(el => el.classList.remove('selected'));
+                document.querySelectorAll('select').forEach(el => el.selectedIndex = 0);
+                document.querySelectorAll('.scale-input').forEach(el => el.value = 5);
+                document.querySelectorAll('.scale-value').forEach(el => el.textContent = '5');
+                document.getElementById('activities-list').innerHTML = '';
+                activityCounter = 0;
+                document.getElementById('date').valueAsDate = new Date();
+            }
+        }
+        
+        // Aggiorna progressi
+        function updateProgress() {
+            const entries = JSON.parse(localStorage.getItem('cbtEntries') || '[]');
+            
+            // Conta giorni
+            document.getElementById('days-count').textContent = entries.length;
+            document.getElementById('days-bar').style.width = Math.min(entries.length * 2, 100) + '%';
+            
+            // Conta attività
+            let totalActivities = 0;
+            entries.forEach(e => {
+                if (e.activities) totalActivities += e.activities.length;
+            });
+            document.getElementById('activities-count').textContent = totalActivities;
+            document.getElementById('activities-bar').style.width = Math.min(totalActivities, 100) + '%';
+            
+            // Umore medio ultima settimana
+            const oneWeekAgo = new Date();
+            oneWeekAgo.setDate(oneWeekAgo.getDate() - 7);
+            const recentEntries = entries.filter(e => new Date(e.date) >= oneWeekAgo);
+            
+            if (recentEntries.length > 0) {
+                const moodSum = recentEntries.reduce((sum, e) => {
+                    return sum + (parseInt(e.dailyMood) || 0);
+                }, 0);
+                const avgMood = (moodSum / recentEntries.length).toFixed(1);
+                document.getElementById('mood-average').textContent = avgMood + '/5';
+                document.getElementById('mood-bar').style.width = (avgMood / 5 * 100) + '%';
+            }
+            
+            // Mostra storico
+            const historyList = document.getElementById('history-list');
+            historyList.innerHTML = '<h3 style="margin-bottom: 15px;">📅 Ultime registrazioni</h3>';
+            
+            const sortedEntries = entries.sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 5);
+            sortedEntries.forEach(e => {
+                const div = document.createElement('div');
+                div.style.cssText = 'background: white; padding: 15px; border-radius: 8px; margin-bottom: 10px; border-left: 4px solid #667eea;';
+                
+                const moodEmoji = ['', '😢', '😞', '😐', '🙂', '😊'][parseInt(e.dailyMood) || 0];
+                const activitiesCount = e.activities ? e.activities.length : 0;
+                
+                div.innerHTML = `
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <strong>${new Date(e.date).toLocaleDateString('it-IT')}</strong>
+                        <span>${moodEmoji} Umore: ${e.dailyMood || '-'}/5</span>
+                    </div>
+                    <div style="margin-top: 8px; font-size: 14px; color: #6c757d;">
+                        ${activitiesCount} attività • Energia: ${e.energyLevel || '-'}/10 • Motivazione: ${e.motivationLevel || '-'}/10
+                    </div>
+                `;
+                historyList.appendChild(div);
+            });
+        }
+        
+        // Esporta dati
+        function exportData() {
+            const entries = JSON.parse(localStorage.getItem('cbtEntries') || '[]');
+            if (entries.length === 0) {
+                alert('Non ci sono dati da esportare!');
+                return;
+            }
+            
+            let text = 'DIARIO DI ATTIVAZIONE COMPORTAMENTALE - ESPORTAZIONE DATI\n';
+            text += '='.repeat(60) + '\n\n';
+            
+            entries.forEach((e, index) => {
+                text += `GIORNO ${index + 1} - ${new Date(e.date).toLocaleDateString('it-IT')}\n`;
+                text += '-'.repeat(60) + '\n';
+                text += `Umore: ${e.dailyMood}/5 | Energia: ${e.energyLevel}/10 | Motivazione: ${e.motivationLevel}/10\n`;
+                text += `Sonno: ${e.sleepQuality || 'non specificato'} | Pisolino: ${e.nap}\n\n`;
+                
+                if (e.activities && e.activities.length > 0) {
+                    text += 'ATTIVITÀ:\n';
+                    e.activities.forEach((a, i) => {
+                        text += `  ${i+1}. ${a.name} (${a.duration} min) - Piacere: ${a.pleasure}/10, Padronanza: ${a.mastery}/10\n`;
+                    });
+                    text += '\n';
+                }
+                
+                if (e.threeGoodThings) {
+                    text += 'TRE COSE POSITIVE:\n' + e.threeGoodThings + '\n\n';
+                }
+                
+                text += '\n';
+            });
+            
+            const blob = new Blob([text], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `diario_cbt_${new Date().toISOString().split('T')[0]}.txt`;
+            a.click();
+        }
+        
+        // Cancella tutto
+        function clearAllData() {
+            localStorage.removeItem('cbtEntries');
+            updateProgress();
+            alert('Tutti i dati sono stati eliminati.');
+        }
+        
+        // Carica progressi all'avvio
+        window.addEventListener('load', function() {
+            if (document.getElementById('progress').classList.contains('active')) {
+                updateProgress();
+            }
+        });
+    </script>
+</body>
+</html>
+                
